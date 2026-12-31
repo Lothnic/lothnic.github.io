@@ -1,13 +1,12 @@
-"use client";
-
-import Link from "next/link";
-import { useParams } from "next/navigation";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { posts } from "@/data/posts";
 import { GrainOverlay } from "@/components/GrainOverlay";
 import { ThemeRoot } from "@/components/theme";
 import { ThemedHeroCanvas } from "@/components/ThemedHeroCanvas";
 import { BlogHeader } from "@/components/BlogHeader";
+import { pageMetadata } from "@/lib/metadata";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
@@ -166,25 +165,31 @@ const markdownComponents = {
   hr: () => <hr className="my-8 border-[var(--hw-fg)]/10" />,
 };
 
-export default function BlogPost() {
-  const params = useParams();
-  const slug = params?.slug as string;
+export function generateStaticParams() {
+  return posts.map((post) => ({ slug: post.slug }));
+}
 
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const post = posts.find((p) => p.slug === slug);
+  if (!post) notFound();
+  return pageMetadata(post.title, post.excerpt);
+}
+
+export default async function BlogPost({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
   const post = posts.find((p) => p.slug === slug);
 
   if (!post) {
-    return (
-      <ThemeRoot className="blog-essay min-h-[100dvh] bg-[var(--hw-bg)]">
-        <main className="relative z-2 mx-auto flex min-h-[100dvh] max-w-[1080px] flex-col items-center justify-center gap-4 px-[var(--hw-gutter)] text-center">
-          <h1 className="font-fraunces text-2xl normal-case">Note not found</h1>
-          <Link href="/blog" className="hw-mono text-xs hover:underline text-[var(--hw-accent)]">
-            [← back to notes]
-          </Link>
-        </main>
-        <GrainOverlay />
-        <div className="hw-frame" aria-hidden="true" />
-      </ThemeRoot>
-    );
+    notFound();
   }
 
   const toc = extractToc(post.content);

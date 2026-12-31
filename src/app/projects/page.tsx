@@ -3,6 +3,12 @@ import { GrainOverlay } from "@/components/GrainOverlay";
 import { ThemeRoot, ThemeToggle } from "@/components/theme";
 import { ThemedHeroCanvas } from "@/components/ThemedHeroCanvas";
 import { projects } from "@/data/projects";
+import { pageMetadata } from "@/lib/metadata";
+
+export const metadata = pageMetadata(
+  "Projects",
+  "Machine learning and systems projects by Mayank Joshi, with notes on what each one taught.",
+);
 
 export default function ProjectsPage() {
   return (

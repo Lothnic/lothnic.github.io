@@ -5,6 +5,12 @@ import matter from "gray-matter";
 const POSTS_DIR = path.join(process.cwd(), "content", "posts");
 const OUTPUT_FILE = path.join(process.cwd(), "src", "data", "posts.ts");
 
+// YAML parses an unquoted `date: 2026-08-15` into a Date at UTC midnight, so format
+// it in UTC. String(date) would give a long, timezone-dependent string that can't be sorted.
+function toDateString(value) {
+  return value instanceof Date ? value.toISOString().slice(0, 10) : String(value).trim();
+}
+
 function compilePosts() {
   if (!fs.existsSync(POSTS_DIR)) {
     fs.mkdirSync(POSTS_DIR, { recursive: true });
@@ -19,7 +25,7 @@ function compilePosts() {
       const { data, content } = matter(fileContent);
 
       const defaultSlug = filename.replace(/\.md$/, "");
-      const dateStr = data.date ? String(data.date).trim() : new Date().toISOString().split("T")[0];
+      const dateStr = toDateString(data.date || new Date());
       const yearStr = data.year ? String(data.year).trim() : dateStr.slice(0, 4);
 
       return {

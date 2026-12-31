@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { Fraunces, Inter, Roboto_Mono } from "next/font/google";
 import { ThemeProvider } from "@/components/theme";
+import { ogImages } from "@/lib/metadata";
 import "./globals.css";
 
 // Google Fonts are loaded through next/font (not a CSS @import) — Turbopack
@@ -77,12 +78,15 @@ const sigurd = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://lothnic.dev"),
-  title: "Mayank Joshi | Portfolio",
+  title: {
+    default: "Mayank Joshi | Portfolio",
+    template: "%s | Mayank Joshi",
+  },
   description: "Systems & machine learning engineer portfolio of Mayank Joshi",
   openGraph: {
     title: "Mayank Joshi — Systems & Machine Learning Engineer",
     description: "Systems & machine learning engineer portfolio",
-    images: [{ url: "/seo/og-image.png", width: 1200, height: 692 }],
+    images: ogImages,
   },
   icons: {
     icon: "/seo/favicon.ico",

@@ -16,8 +16,8 @@ export const posts: Post[] = [
   {
     "slug": "vllmini_architecture",
     "title": "vllmini: Building a Minimal LLM Inference Engine in PyTorch",
-    "date": "Sat Aug 15 2026 05:30:00 GMT+0530 (India Standard Time)",
-    "year": "Sat ",
+    "date": "2026-08-15",
+    "year": "2026",
     "category": "systems",
     "excerpt": "A from-scratch PyTorch inference engine for Llama, Qwen, and Mistral — covering meta-device weight loading, FlashAttention, KV caching, streaming generation, and 4-bit NF4 quantization.",
     "image": "",

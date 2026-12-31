@@ -1,6 +1,9 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { GrainOverlay } from "@/components/GrainOverlay";
 import { HeroCanvas } from "@/components/HeroCanvas";
+
+export const metadata: Metadata = { title: "Page not found" };
 
 export default function NotFound() {
   return (

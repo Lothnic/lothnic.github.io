@@ -1,12 +1,25 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { GrainOverlay } from "@/components/GrainOverlay";
 import { ThemeRoot, ThemeToggle } from "@/components/theme";
 import { ThemedHeroCanvas } from "@/components/ThemedHeroCanvas";
 import { projects } from "@/data/projects";
+import { pageMetadata } from "@/lib/metadata";
 
 export function generateStaticParams() {
   return projects.map((project) => ({ slug: project.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const project = projects.find((item) => item.slug === slug);
+  if (!project) notFound();
+  return pageMetadata(project.title, project.summary);
 }
 
 export default async function ProjectPage({

@@ -4,6 +4,12 @@ import { GrainOverlay } from "@/components/GrainOverlay";
 import { ThemeRoot } from "@/components/theme";
 import { ThemedHeroCanvas } from "@/components/ThemedHeroCanvas";
 import { BlogHeader } from "@/components/BlogHeader";
+import { pageMetadata } from "@/lib/metadata";
+
+export const metadata = pageMetadata(
+  "Notes",
+  "Writing about language models, CUDA, and systems engineering.",
+);
 
 export default function BlogIndex() {
   return (
