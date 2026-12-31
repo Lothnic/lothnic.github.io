@@ -1,43 +1,23 @@
-"use client";
-
-import { useScrollParallax } from "@/hooks/useScrollParallax";
-import { useFooterReveal } from "@/hooks/useFooterReveal";
-import { SmoothScroll } from "@/components/SmoothScroll";
-import { Nav } from "@/components/Nav";
-import { HeroHeader } from "@/components/HeroHeader";
-import { DownloadCards } from "@/components/DownloadCards";
-import { FeaturePanel } from "@/components/FeaturePanel";
-import { Footer } from "@/components/Footer";
-import { GrainOverlay } from "@/components/GrainOverlay";
-import { HeroCanvas } from "@/components/HeroCanvas";
-import { LatestPosts } from "@/components/LatestPosts";
-import { useTheme } from "@/components/theme";
+import { ProjectWindow, type Featured } from "@/components/ProjectWindow";
+import { SiteLink } from "@/components/SiteLink";
+import { projects } from "@/data/projects";
 
 export default function Home() {
-  const parallaxRef = useScrollParallax();
-  useFooterReveal();
-  const { theme, toggleTheme } = useTheme();
+  const featured = projects.flatMap<Featured>(({ featured, slug, title, short, image, imageLight, sky }) =>
+    featured && sky ? [{ slug, title, short, image, imageLight, sky }] : [],
+  );
 
   return (
-    <div className="portfolio-web">
-      <SmoothScroll />
-      <HeroCanvas theme={theme} />
-      <main className="relative z-2 mx-auto max-w-[1600px]">
-        <div className="hw-scroll">
-          <Nav theme={theme} toggleTheme={toggleTheme} />
-          <HeroHeader />
-          <DownloadCards />
-          <div ref={parallaxRef}>
-            <FeaturePanel />
-          </div>
-          <LatestPosts />
-        </div>
+    <main className="col pt-10">
+      <h1 className="sr-only">Mayank Joshi</h1>
+      <p>
+        I’m <span className="name">Mayank Joshi</span>, a systems and machine learning engineer. I’m a research intern at{" "}
+        <SiteLink href="https://www.iitrpr.ac.in/">IIT&nbsp;Ropar</SiteLink>, working on aligning language models and on
+        translation for languages with little data. I also study at{" "}
+        <SiteLink href="https://iiitu.ac.in/">IIIT&nbsp;Una</SiteLink>.
+      </p>
 
-        <Footer />
-        <GrainOverlay />
-
-        <div className="hw-frame" aria-hidden="true" />
-      </main>
-    </div>
+      <ProjectWindow projects={featured} start="density" />
+    </main>
   );
 }

@@ -7,6 +7,10 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: process.cwd(),
   },
+  // Carries a project's picture from the home page into its write-up.
+  experimental: {
+    viewTransition: true,
+  },
 };
 
 export default nextConfig;

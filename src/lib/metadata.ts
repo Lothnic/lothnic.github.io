@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-export const ogImages = [{ url: "/seo/og-image.png", width: 1200, height: 692 }];
+export const ogImages = [{ url: "/seo/og.png", width: 1200, height: 630 }];
 
 /**
  * Title + description for a sub-page. Next replaces the layout's `openGraph`
